@@ -1,6 +1,6 @@
-
 speechrecognition
 pyttsx3
 pyaudio
-transformers
-torch
+wikipedia
+wolframalpha
+duckduckgo-search
