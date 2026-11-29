@@ -1,23 +1,41 @@
 # Jarvis-AI-Agent
-My AI voice assistant will answer your command.
-Jarvis is a Python-based AI voice assistant inspired by Iron Man's iconic companion. This project combines speech recognition, natural language processing, and task automation to create a conversational AI that responds to voice commands and performs various tasks.
 
-Key Features ✨
-Voice Interaction: Natural conversations using speech-to-text and text-to-speech
+A Python voice assistant. It listens on your microphone, answers by voice, and speaks the answer back.
 
-Smart Commands: Execute tasks through natural language instructions
+## What it actually does
 
-Modular Architecture: Easily extendable with new capabilities
+- Says hello, then listens in a loop (`main.py`)
+- Speech to text with Google Speech Recognition, text to speech with pyttsx3 (`speech.py`)
+- Commands that work today:
+  - `open google` — opens google.com
+  - `who are you` / `your name` — introduces itself
+  - `exit` / `quit` — says goodbye and stops
+  - `time`, `day`, `date` — answered locally
+  - Anything else — WolframAlpha, then Wikipedia, then DuckDuckGo (`commands.py`)
+- It does **not** do music, reminders, screenshots, shutdown, weather, or jokes. Those were listed in the old README, they are not in the code.
 
-Multi-Platform: Works on Windows, macOS, and Linux
+## Run it
 
-Privacy Focused: Local processing for sensitive operations
+```bash
+pip install -r requirements.txt
+python main.py
+```
 
-Core Functionalities 🚀
-Category	Commands Examples
-Basic Control	"Hello Jarvis", "Go to sleep", "Thank you"
-System Operations	"Open Chrome", "Shutdown system", "Take screenshot"
-Web Services	"Weather in London", "News updates", "Play music"
-Information	"Wikipedia AI", "Calculate 15% of 350", "Define omnipotent"
-Productivity	"Create reminder: meeting at 3 PM", "Make note: buy groceries"
-Entertainment	"Tell a joke", "Movie recommendations", "Play rock music"
+You need a microphone, speakers, and internet. On Linux you may also need PortAudio for PyAudio (`sudo apt install portaudio19-dev`).
+
+## API key
+
+`commands.py` reads the WolframAlpha key from an environment variable, it is not stored in the code:
+
+```bash
+export WOLFRAM_APP_ID="your-key-here"
+```
+
+Get a free key at https://developer.wolframalpha.com. Without a key, WolframAlpha is skipped and Wikipedia / DuckDuckGo still answer.
+
+## Files
+
+- `main.py` — greeting, listen loop
+- `speech.py` — `recognize_speech()`, `speak()`
+- `commands.py` — `process_command()`, `ask_local_ai()`
+- `requirements.txt` — the packages the code actually imports
