@@ -1,0 +1,64 @@
+import importlib
+import os
+import sys
+import unittest
+from unittest.mock import MagicMock, patch
+
+
+class CommandTests(unittest.TestCase):
+    def setUp(self):
+        self.speak = MagicMock()
+        speech = MagicMock()
+        speech.speak = self.speak
+        dependencies = {
+            "speech": speech,
+            "wikipedia": MagicMock(),
+            "wolframalpha": MagicMock(),
+            "duckduckgo_search": MagicMock(),
+        }
+        self.modules = patch.dict(sys.modules, dependencies)
+        self.modules.start()
+        self.addCleanup(self.modules.stop)
+        self.env = patch.dict(os.environ, {"WOLFRAM_APP_ID": ""})
+        self.env.start()
+        self.addCleanup(self.env.stop)
+        sys.modules.pop("commands", None)
+        sys.modules.pop("main", None)
+        self.commands = importlib.import_module("commands")
+        self.main = importlib.import_module("main")
+
+    def test_exit_and_quit_return_stop_signal(self):
+        for command in ("exit", "quit"):
+            with self.subTest(command=command):
+                self.speak.reset_mock()
+                self.assertIs(self.commands.process_command(command), False)
+                self.speak.assert_called_once_with("Goodbye Haadi!")
+
+    def test_google_command_continues(self):
+        with patch.object(self.commands.webbrowser, "open") as browser:
+            self.assertIs(self.commands.process_command("open google"), True)
+            browser.assert_called_once_with("https://www.google.com")
+        self.speak.assert_called_once_with("Opening Google")
+
+    def test_introduction_continues(self):
+        self.assertIs(self.commands.process_command("who are you"), True)
+        self.speak.assert_called_once_with("I am Jarvis, your voice assistant.")
+
+    def test_answer_continues(self):
+        with patch.object(self.commands, "ask_local_ai", return_value="answer") as answer:
+            self.assertIs(self.commands.process_command("question"), True)
+            answer.assert_called_once_with("question")
+        self.speak.assert_called_once_with("answer")
+
+    def test_main_returns_after_quit_without_another_listen(self):
+        with patch.object(
+            self.main, "recognize_speech", side_effect=["", "who are you", "quit"]
+        ) as listen:
+            self.main.main()
+        self.assertEqual(listen.call_count, 3)
+        self.assertEqual(self.speak.call_count, 3)
+        self.speak.assert_called_with("Goodbye Haadi!")
+
+
+if __name__ == "__main__":
+    unittest.main()
