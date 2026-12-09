@@ -39,3 +39,7 @@ Get a free key at https://developer.wolframalpha.com. Without a key, WolframAlph
 - `speech.py` — `recognize_speech()`, `speak()`
 - `commands.py` — `process_command()`, `ask_local_ai()`
 - `requirements.txt` — the packages the code actually imports
+
+## 🤝 Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup steps and how to send a fix. Good starter work: tests for the local answers, clearer error messages, new simple commands.
