@@ -19,6 +19,14 @@ def process_command(command):
     if "open google" in command:
         speak("Opening Google")
         webbrowser.open("https://www.google.com")
+        
+    if "open youtube" in command:
+        speak("Opening YouTube")
+        webbrowser.open("https://www.youtube.com")
+        
+    if "open github" in command:
+        speak("Opening GitHub")
+        webbrowser.open("https://www.github.com")
 
     elif "who are you" in command or "your name" in command:
         speak("I am Jarvis, your voice assistant.")
