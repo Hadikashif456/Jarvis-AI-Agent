@@ -3,11 +3,15 @@ import speech_recognition as sr
 def recognize_speech():
     recognizer = sr.Recognizer()
 
-    with sr.Microphone() as source:
-        print("Listening... Speak clearly.")
+    try:
+        with sr.Microphone() as source:
+            print("Listening... Speak clearly.")
 
-        recognizer.adjust_for_ambient_noise(source)  # Reduce background noise
-        audio = recognizer.listen(source)  # Capture audio
+            recognizer.adjust_for_ambient_noise(source)  # Reduce background noise
+            audio = recognizer.listen(source)  # Capture audio
+    except (OSError, AttributeError):
+        print("No microphone found. Connect a microphone and try again.")
+        return ""
 
     try:
         command = recognizer.recognize_google(audio)  # Convert speech to text
