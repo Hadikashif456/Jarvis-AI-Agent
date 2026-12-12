@@ -15,7 +15,7 @@ client = wolframalpha.Client(WOLFRAM_APP_ID) if WOLFRAM_APP_ID else None
 
 
 def process_command(command):
-    """Processes voice command and routes it."""
+    """Route a voice command; return False to stop, True to continue."""
     if "open google" in command:
         speak("Opening Google")
         webbrowser.open("https://www.google.com")
@@ -33,12 +33,14 @@ def process_command(command):
 
     elif "exit" in command or "quit" in command:
         speak("Goodbye Haadi!")
-        exit()
+        return False
 
     else:
         response = ask_local_ai(command)
         print(f"AI Response: {response}")
         speak(response)
+
+    return True
 
 
 def ask_local_ai(prompt):
