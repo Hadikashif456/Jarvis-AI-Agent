@@ -43,3 +43,5 @@ Get a free key at https://developer.wolframalpha.com. Without a key, WolframAlph
 ## 🤝 Contributing
 
 Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup steps and how to send a fix. Good starter work: tests for the local answers, clearer error messages, new simple commands.
+
+If this project helped you, please give it a star. It helps more people find it.

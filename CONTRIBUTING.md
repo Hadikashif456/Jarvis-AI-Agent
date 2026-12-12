@@ -28,3 +28,5 @@ python main.py
 4. Open a pull request and say what you changed and how you tested it. Tests that run without a microphone or network are especially welcome.
 
 Please never commit a real API key. Keys belong in `.env`, which is gitignored.
+
+If this project helped you, please give it a star. It helps more people find it.
