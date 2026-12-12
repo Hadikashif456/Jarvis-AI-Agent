@@ -20,11 +20,11 @@ def process_command(command):
         speak("Opening Google")
         webbrowser.open("https://www.google.com")
         
-    if "open youtube" in command:
+    elif "open youtube" in command:
         speak("Opening YouTube")
         webbrowser.open("https://www.youtube.com")
         
-    if "open github" in command:
+    elif "open github" in command:
         speak("Opening GitHub")
         webbrowser.open("https://www.github.com")
 
