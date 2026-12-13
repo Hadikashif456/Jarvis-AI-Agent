@@ -8,6 +8,8 @@ A Python voice assistant. It listens on your microphone, answers by voice, and s
 - Speech to text with Google Speech Recognition, text to speech with pyttsx3 (`speech.py`)
 - Commands that work today:
   - `open google` — opens google.com
+  - `open youtube` — opens youtube.com
+  - `open github` — opens github.com
   - `who are you` / `your name` — introduces itself
   - `exit` / `quit` — says goodbye and stops
   - `time`, `day`, `date` — answered locally
