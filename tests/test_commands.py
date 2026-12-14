@@ -10,11 +10,13 @@ class CommandTests(unittest.TestCase):
         self.speak = MagicMock()
         speech = MagicMock()
         speech.speak = self.speak
+        self.wikipedia = MagicMock()
+        self.ddgs = MagicMock()
         dependencies = {
             "speech": speech,
-            "wikipedia": MagicMock(),
+            "wikipedia": self.wikipedia,
             "wolframalpha": MagicMock(),
-            "duckduckgo_search": MagicMock(),
+            "ddgs": self.ddgs,
         }
         self.modules = patch.dict(sys.modules, dependencies)
         self.modules.start()
@@ -49,6 +51,26 @@ class CommandTests(unittest.TestCase):
             self.assertIs(self.commands.process_command("question"), True)
             answer.assert_called_once_with("question")
         self.speak.assert_called_once_with("answer")
+
+    def test_question_falls_back_to_duckduckgo(self):
+        self.wikipedia.search.return_value = []
+        search = self.ddgs.DDGS.return_value.text
+        search.return_value = [{"title": "Python", "body": "A programming language."}]
+
+        self.assertIs(self.commands.process_command("what is python"), True)
+
+        search.assert_called_once_with(
+            "what is python", max_results=1, backend="duckduckgo"
+        )
+        self.speak.assert_called_once_with("A programming language.")
+
+    def test_question_without_search_results_says_sorry(self):
+        self.wikipedia.search.return_value = []
+        self.ddgs.DDGS.return_value.text.side_effect = Exception("No results found.")
+
+        self.assertIs(self.commands.process_command("what is python"), True)
+
+        self.speak.assert_called_once_with("Sorry, I couldn't find an answer.")
 
     def test_main_returns_after_quit_without_another_listen(self):
         with patch.object(
