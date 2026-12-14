@@ -3,4 +3,4 @@ pyttsx3
 pyaudio
 wikipedia
 wolframalpha
-duckduckgo-search
+ddgs

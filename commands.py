@@ -5,7 +5,7 @@ from speech import speak
 
 import wikipedia
 import wolframalpha
-from duckduckgo_search import ddg
+from ddgs import DDGS
 
 # WolframAlpha App ID, from an environment variable, never hardcoded.
 # Get a free key at https://developer.wolframalpha.com, then run:
@@ -75,7 +75,7 @@ def ask_local_ai(prompt):
 
     # Try DuckDuckGo
     try:
-        results = ddg(prompt, max_results=1)
+        results = DDGS().text(prompt, max_results=1, backend="duckduckgo")
         if results:
             result = results[0]
             if 'body' in result and result['body']:
