@@ -14,7 +14,7 @@ class CommandTests(unittest.TestCase):
             "speech": speech,
             "wikipedia": MagicMock(),
             "wolframalpha": MagicMock(),
-            "duckduckgo_search": MagicMock(),
+            "ddgs": MagicMock(),
         }
         self.modules = patch.dict(sys.modules, dependencies)
         self.modules.start()
